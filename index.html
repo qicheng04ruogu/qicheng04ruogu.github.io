@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qi Cheng (成麒) · Developmental Intelligence and Brain-Inspired AI</title>
+  <meta name="description" content="Qi Cheng, an undergraduate researcher at Shanghai Jiao Tong University, studies developmental intelligence, continual learning and the links between neuroscience and AI.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      if (localStorage.getItem('qc-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('qc-lang') === 'zh') document.documentElement.lang = 'zh';
+    } catch {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.58 22c.57.11.78-.24.78-.54v-2.1c-3.17.68-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.03-.7.08-.69.08-.69 1.14.08 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.25 3.32.95a2.4 2.4 0 0 1 .72-1.52c-2.53-.29-5.19-1.26-5.19-5.63 0-1.25.45-2.27 1.18-3.06-.12-.28-.51-1.44.11-3 0 0 .96-.3 3.13 1.17a10.9 10.9 0 0 1 5.69 0c2.16-1.47 3.12-1.17 3.12-1.17.63 1.56.23 2.72.11 3 .73.79 1.18 1.81 1.18 3.06 0 4.38-2.67 5.34-5.21 5.62.41.36.77 1.06.77 2.13v3.08c0 .3.21.66.79.54A11.3 11.3 0 0 0 12 .9Z"/>
+    </symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H5.5A1.5 1.5 0 0 0 4 3.5v17A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5V8Zm0 0v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9.25 9.25 0 1 1 11 3 7.5 7.5 0 0 0 21 13Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20m0-16-1.5 1.5m-13 13L4 20"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M9 4H5v7q0 1-3 1 3 0 3 1v7h4m6-16h4v7q0 1 3 1-3 0-3 1v7h-4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="zoom-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+  <header>
+    <div class="wrap bar">
+      <nav aria-label="Sections" data-en="Sections" data-zh="页面导航">
+        <a href="#about" aria-current="location"><span class="en">Profile</span><span class="zh">简介</span></a>
+        <a href="#research"><span class="en">Interests</span><span class="zh">研究兴趣</span></a>
+        <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
+        <a href="#education"><span class="en">Education</span><span class="zh">学术背景</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">科研经历</span></a>
+        <a href="#honors"><span class="en">Honors</span><span class="zh">荣誉奖项</span></a>
+      </nav>
+      <div class="preferences requires-js">
+        <button id="language" type="button" data-en="Switch to Chinese" data-zh="切换到英文">
+          <span class="en" lang="zh">中文</span><span class="zh" lang="en">English</span>
+        </button>
+        <button type="button" id="theme"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <!-- On small screens the research column follows the portrait. -->
+    <!-- EDIT PROFILE · 姓名、学校、照片和个人链接 -->
+    <section class="profile" id="about" aria-labelledby="my-name">
+      <div class="identity">
+        <div class="portrait"><img src="assets/portrait.webp" width="1536" height="2048" alt="Qi Cheng beside a tree" data-alt-zh="成麒在树旁的生活照"></div>
+        <div class="identity-copy">
+          <h1 id="my-name"><span class="latin" lang="en">Qi Cheng</span> <span class="han" lang="zh">成麒</span></h1>
+          <div class="affiliation"><span class="en">Undergraduate researcher at Shanghai Jiao Tong University</span><span class="zh">上海交通大学本科生</span></div>
+        </div>
+      </div>
+      <div class="profile-links">
+        <a href="https://github.com/qicheng04ruogu" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a href="#publications"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span class="en">Publications</span><span class="zh">代表论文</span></a>
+      </div>
+    </section>
+
+    <div class="research-column">
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading"><span class="en">Research interests</span><span class="zh">研究兴趣</span></h2>
+        <!-- EDIT INTERESTS · 研究兴趣简介，同步更新 en 和 zh 两段文字 -->
+        <div class="intro">
+          <p class="en">I’m fascinated by how <a href="#brain">human intelligence</a> emerges. What does evolution give us at birth, and how do we build on it through a lifetime of learning and interaction?</p>
+          <p class="zh">我想理解<a href="#brain">人类智能如何形成</a>。演化赋予了我们哪些先天能力？在一生中，我们又如何通过与环境的持续互动，逐步发展出新的感知与认知能力？</p>
+          <p class="en">My current focus is <a href="#development">developmental intelligence</a>. I use continual learning to study how AI systems connect new sensory experiences to what they already know.</p>
+          <p class="zh">我目前关注<a href="#development">发育智能</a>，以跨模态持续学习为切入点，研究模型在接触新的感知方式时，如何借助已有经验获得新的能力。</p>
+          <p class="research-opening en">How do I know when a line of reasoning has stopped working? What makes me change course? My curiosity about this ability to monitor our own thinking, known as metacognition, draws me to both neuroscience and AI.</p>
+          <p class="research-opening zh">我常常好奇，沿着一条思路走下去时，我是怎么意识到自己卡住了，又是怎么决定换一种思路的？这种觉察并调节自身思维的能力叫作元认知。对它的好奇，把我引向了脑科学和人工智能。</p>
+        </div>
+        <div class="explore">
+          <figure class="plate" aria-label="Brain and AI" data-en="Brain and AI" data-zh="脑与人工智能">
+            <!-- Native radio selection works even if scripts are blocked in a file preview. -->
+            <input class="signal-choice" id="signal-1" type="radio" name="research-signal" aria-controls="signal-questions" aria-label="Developmental intelligence" data-en="Developmental intelligence" data-zh="发育智能">
+            <input class="signal-choice" id="signal-2" type="radio" name="research-signal" aria-controls="signal-questions" aria-label="Multimodal world models" data-en="Multimodal world models" data-zh="多模态世界模型">
+            <input class="signal-choice" id="signal-3" type="radio" name="research-signal" aria-controls="signal-questions" aria-label="Evolution of learning" data-en="Evolution of learning" data-zh="学习机制的演化">
+            <input class="signal-choice" id="signal-4" type="radio" name="research-signal" aria-controls="signal-questions" aria-label="Brains and AI" data-en="Brains and AI" data-zh="脑科学与人工智能">
+            <div class="signal-field">
+              <img src="assets/brain-network.png" width="1536" height="1024" alt="Dendrites form the outline of a brain. A vermilion path runs from the cell body through three layers of artificial neurons to a branch tip." data-alt-zh="神经元的树突勾勒出大脑的轮廓，一条朱红色路径从细胞体穿过三层人工神经元，延伸到树突末梢。">
+              <svg class="circuit" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+                <g class="sensing"></g>
+                <g class="route route-1">
+                  <path id="path-1" pathLength="1000" d="M540 810 C545 793 546 777 549 762 C553 731 569 701 597 682 C615 668 634 661 655 656 C680 651 700 637 712 613 C724 591 725 569 724.7 541.1 Q814 479 881.7 411.3 Q924 352 974.5 296.1 C990 290 1002 280 1021 280 C1041 280 1050 291 1070 290 C1094 289 1103 271 1120 262 C1134 254 1144 257 1157 256 Q1170 255 1181 247 C1190 245 1201 244 1209 248 Q1216 253 1221 258"/>
+                  <use class="glow" href="#path-1"/>
+                  <use class="spark" href="#path-1"/>
+                  <circle cx="540" cy="810" r="25"/>
+                  <circle cx="724.7" cy="541.1" r="20"/>
+                  <circle cx="881.7" cy="411.3" r="20"/>
+                  <circle cx="974.5" cy="296.1" r="20"/>
+                </g>
+                <g class="route route-2">
+                  <path id="path-2" pathLength="1000" d="M540 810 C545 793 546 777 549 762 C553 731 569 701 597 682 C615 668 634 661 655 656 C680 651 700 637 712 613 C724 591 725 569 724.7 541.1 Q814 479 881.7 411.3 Q924 352 974.5 296.1 C990 290 1002 280 1021 280 C1041 280 1050 291 1070 290 C1094 289 1103 271 1120 262 C1134 254 1144 257 1157 256 C1174 255 1184 244 1196 232 C1211 218 1221 220 1235 215 C1252 218 1253 221 1275 221 Q1289 222 1300 231 Q1309 243 1315 250 L1326 256"/>
+                  <use class="glow" href="#path-2"/>
+                  <use class="spark" href="#path-2"/>
+                  <circle cx="540" cy="810" r="25"/>
+                  <circle cx="724.7" cy="541.1" r="20"/>
+                  <circle cx="881.7" cy="411.3" r="20"/>
+                  <circle cx="974.5" cy="296.1" r="20"/>
+                </g>
+                <g class="route route-3">
+                  <path id="path-3" pathLength="1000" d="M540 810 C545 793 546 777 549 762 C553 731 569 701 597 682 C615 668 634 661 655 656 C680 651 700 637 712 613 C724 591 725 569 724.7 541.1 Q814 479 881.7 411.3 Q924 352 974.5 296.1 C990 290 1002 280 1021 280 C1041 280 1050 291 1070 290 C1094 289 1103 271 1120 262 C1134 254 1144 257 1157 256 C1174 255 1184 244 1196 232 C1211 218 1221 220 1235 215 C1250 210 1260 200 1274 193 Q1286 178 1291 161 Q1293 151 1309 140"/>
+                  <use class="glow" href="#path-3"/>
+                  <use class="spark" href="#path-3"/>
+                  <circle cx="540" cy="810" r="25"/>
+                  <circle cx="724.7" cy="541.1" r="20"/>
+                  <circle cx="881.7" cy="411.3" r="20"/>
+                  <circle cx="974.5" cy="296.1" r="20"/>
+                </g>
+                <g class="route route-4">
+                  <path id="path-4" pathLength="1000" d="M540 810 C545 793 546 777 549 762 C553 731 569 701 597 682 C615 668 634 661 655 656 C680 651 700 637 712 613 C724 591 725 569 724.7 541.1 Q814 479 881.7 411.3 Q924 352 974.5 296.1 C990 290 1002 280 1021 280 C1041 280 1050 291 1070 290 C1094 289 1103 271 1120 262 C1134 254 1144 257 1157 256 C1174 255 1184 244 1196 232 C1211 218 1221 220 1235 215 C1250 210 1260 200 1274 193 C1283 189 1292 193 1303 189 Q1316 188 1327 186 C1344 188 1348 200 1362 202 Q1372 209 1378 216 L1391 223 L1397 224 L1402 230"/>
+                  <use class="glow" href="#path-4"/>
+                  <use class="spark" href="#path-4"/>
+                  <circle cx="540" cy="810" r="25"/>
+                  <circle cx="724.7" cy="541.1" r="20"/>
+                  <circle cx="881.7" cy="411.3" r="20"/>
+                  <circle cx="974.5" cy="296.1" r="20"/>
+                </g>
+              </svg>
+              <label class="signal-hit cue-0" for="signal-1">
+                <span class="spark-label">
+                  <svg aria-hidden="true" viewBox="0 0 28 16"><path d="M1 9h6l3-6 5 11 4-8 2 3h6"/></svg>
+                  <span class="en">Send a signal</span><span class="zh">发出信号</span>
+                </span>
+              </label>
+              <label class="signal-hit cue-1" for="signal-2">
+                <span class="spark-label">
+                  <svg aria-hidden="true" viewBox="0 0 28 16"><path d="M1 9h6l3-6 5 11 4-8 2 3h6"/></svg>
+                  <span class="en">Next signal</span><span class="zh">下一个信号</span><span class="step">1 / 4</span>
+                </span>
+              </label>
+              <label class="signal-hit cue-2" for="signal-3">
+                <span class="spark-label">
+                  <svg aria-hidden="true" viewBox="0 0 28 16"><path d="M1 9h6l3-6 5 11 4-8 2 3h6"/></svg>
+                  <span class="en">Next signal</span><span class="zh">下一个信号</span><span class="step">2 / 4</span>
+                </span>
+              </label>
+              <label class="signal-hit cue-3" for="signal-4">
+                <span class="spark-label">
+                  <svg aria-hidden="true" viewBox="0 0 28 16"><path d="M1 9h6l3-6 5 11 4-8 2 3h6"/></svg>
+                  <span class="en">Next signal</span><span class="zh">下一个信号</span><span class="step">3 / 4</span>
+                </span>
+              </label>
+              <label class="signal-hit cue-4" for="signal-1">
+                <span class="spark-label">
+                  <svg aria-hidden="true" viewBox="0 0 28 16"><path d="M1 9h6l3-6 5 11 4-8 2 3h6"/></svg>
+                  <span class="en">Next signal</span><span class="zh">下一个信号</span><span class="step">4 / 4</span>
+                </span>
+              </label>
+            </div>
+            <!-- EDIT QUESTIONS · 脑图的四个问题。下方条目的 id 与这里的 href 一一对应 -->
+            <figcaption id="signal-questions" aria-live="polite" aria-atomic="true">
+              <a href="#development"><span class="en">How does one experience shape the next?</span><span class="zh">一次经历如何改变下一次学习？</span></a>
+              <a href="#multimodal"><span class="en">Can hearing a bird help us recognize it by sight?</span><span class="zh">听过鸟鸣，能帮助我们看图识鸟吗？</span></a>
+              <a href="#evolution"><span class="en">How did the ability to learn evolve?</span><span class="zh">学习的能力是如何演化出来的？</span></a>
+              <a href="#brain"><span class="en">When do neurons take on new roles?</span><span class="zh">神经元在什么时候会承担新的功能？</span></a>
+            </figcaption>
+          </figure>
+          <!-- EDIT TOPICS · 四个研究方向的展开内容，顺序与脑图中的四个问题一致 -->
+          <div class="inquiries">
+            <details class="line-of-inquiry" name="interest">
+              <summary><h3><span class="en">Developmental intelligence</span><span class="zh">发育智能</span></h3></summary>
+              <div class="topic-text" id="development">
+                <p class="en">I study how each new experience changes a system’s ability to learn from the next one. In online learning, I look at when a network can reuse what it knows, when it needs to recruit more neurons or change its structure, and how it can retain earlier skills along the way.</p>
+                <p class="zh">我研究每一次新经验如何改变智能系统下一次学习的能力。在持续到来的数据流中，网络何时能复用已有知识，何时需要调动更多神经元或调整自身结构？在这个过程中，它又如何保留原来的能力？</p>
+              </div>
+            </details>
+            <details class="line-of-inquiry" name="interest">
+              <summary><h3><span class="en">Multimodal world models</span><span class="zh">多模态世界模型</span></h3></summary>
+              <div class="topic-text" id="multimodal">
+                <p class="en">Imagine a model that recognizes birds by sight and is now learning their calls. Can what it learns from sound later help it identify a bird in a photograph? I’m interested in how vision, sound and action come together in a shared model of the world.</p>
+                <p class="zh">设想一个已经能看图识鸟的模型，开始学习分辨鸟鸣。它从声音中学到的知识，以后能否反过来帮它看图识鸟？我想理解视觉、听觉和行动经验如何彼此联系，逐步形成一个统一的世界模型。</p>
+              </div>
+            </details>
+            <details class="line-of-inquiry" name="interest">
+              <summary><h3><span class="en">Evolution of learning</span><span class="zh">学习机制的演化</span></h3></summary>
+              <div class="topic-text" id="evolution">
+                <p class="en">Learning a particular birdcall is different from inheriting an ability to learn sounds. My longer-term goal is to understand which structures and learning rules can be passed on across generations, and how evolution might shape them to help individuals adapt to unfamiliar environments.</p>
+                <p class="zh">一个个体可以在一生中学会辨认某种鸟鸣，但让它有能力学习声音的部分结构可能来自遗传。长远来看，我想理解哪些结构和学习规则能跨代传递，以及演化如何塑造这些机制，使个体更容易适应陌生环境。</p>
+              </div>
+            </details>
+            <details class="line-of-inquiry" name="interest">
+              <summary><h3><span class="en">Brains and AI</span><span class="zh">脑科学与人工智能</span></h3></summary>
+              <div class="topic-text" id="brain">
+                <p class="en">How do groups of neurons come to specialize, and when do they take on new roles? I look to neuroscience for ideas about memory and learning in AI. I’m also interested in using AI to interpret brain signals. In particular, I want to explore what EEG and brain–computer interfaces can tell us about how people learn and monitor their own reasoning.</p>
+                <p class="zh">神经元群如何形成分工，又会在什么情况下承担新的功能？我希望借鉴大脑的学习与记忆机制来设计人工智能系统。反过来，我也对脑电信号分析和脑机接口感兴趣，想用计算模型研究人在学习和推理时如何觉察自己的思维过程。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected publications. Each paper uses the framework from the original work. -->
+      <section class="section" id="publications" aria-labelledby="pub-heading">
+        <div class="title-row">
+          <h2 id="pub-heading"><span class="en">Selected publications</span><span class="zh">代表论文</span></h2>
+          <span class="equal"><sup>*</sup> <span class="en">Equal contribution</span><span class="zh">同等贡献</span></span>
+        </div>
+        <!-- EDIT PAPERS · 添加论文时复制一个完整的 article。同步更新标识符、框架图、作者、链接、摘要和 BibTeX -->
+        <article id="mosaic" aria-labelledby="mosaic-title">
+          <div class="paper-line">
+            <a class="thumbnail" href="https://arxiv.org/pdf/2612.05488#page=4" target="_blank" rel="noopener noreferrer"
+               data-figure="MOSAIC-CLIP" data-num="3" data-en="Enlarge MOSAIC-CLIP framework" data-zh="放大 MOSAIC-CLIP 框架图">
+              <img width="1800" height="1368" src="assets/papers/mosaic-clip.png" alt="MOSAIC allocation, class-based expert routing and prediction" data-alt-zh="MOSAIC 的类别分配、专家路由与预测流程">
+              <span class="magnify requires-js"><svg class="icon" aria-hidden="true"><use href="#zoom-icon"/></svg></span>
+            </a>
+            <div class="paper-info">
+              <div class="venue"><strong>AAAI 2027</strong><span class="separator"></span><span>MOSAIC-CLIP</span></div>
+              <h3 id="mosaic-title" lang="en"><a href="https://arxiv.org/abs/2612.05488" target="_blank" rel="noopener noreferrer">Similar yet Better Apart: Learning Routable and Specialized CLIP Experts for General Continual Learning</a></h3>
+              <p class="authors" lang="en"><span class="person"><strong>Qi&nbsp;Cheng</strong><sup>*</sup></span>, <span class="person">Kanglei&nbsp;Zhou<sup>*</sup></span>, <span class="person">Hongwei&nbsp;Yan</span>, <span class="person">Liyuan&nbsp;Wang</span></p>
+              <p class="teaser en">MOSAIC assigns easily confused categories to different experts and uses the model’s class predictions to choose an expert for each image.</p>
+              <p class="teaser zh">MOSAIC 把容易混淆的类别分配给不同专家，再根据图像的类别预测选择相应的专家。</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2612.05488" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+                <a href="https://github.com/qicheng04ruogu/MOSAIC-CLIP" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+                <button class="requires-js" type="button" aria-expanded="false" aria-controls="mosaic-cite"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+                <button class="requires-js" type="button" aria-expanded="false" aria-controls="mosaic-summary"><span class="en">Details</span><span class="zh">研究详情</span><svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="panel summary" id="mosaic-summary" hidden>
+            <p class="en">Grouping similar categories can make it easier to select an expert, yet harder for that expert to distinguish them. We balance these two demands by considering both how closely classes are related and how often they compete. A class keeps the same expert even when it returns much later in the stream.</p>
+            <p class="zh">把相似的类别放在一起，模型更容易选对专家，专家却更难区分这些类别。我们在分组时同时考虑类别之间的关联和混淆程度。即使某个类别时隔很久才再次出现，也由原来的专家负责。</p>
+          </div>
+          <div class="panel citation" id="mosaic-cite" hidden>
+            <div class="citation-bar"><b>BibTeX</b><button type="button" class="copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span class="copy-text" aria-live="polite"></span></button></div>
+            <pre tabindex="0"><code>@inproceedings{cheng2027mosaic,
+  author    = {Cheng, Qi and Zhou, Kanglei and Yan, Hongwei and Wang, Liyuan},
+  title     = {Similar yet Better Apart: Learning Routable and Specialized {CLIP} Experts for General Continual Learning},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2612.05488}
+}</code></pre>
+          </div>
+        </article>
+
+        <article id="flygcl" aria-labelledby="flygcl-title">
+          <div class="paper-line">
+            <a class="thumbnail" href="https://arxiv.org/pdf/2609.25146#page=4" target="_blank" rel="noopener noreferrer"
+               data-figure="FlyGCL" data-num="1" data-en="Enlarge FlyGCL framework" data-zh="放大 FlyGCL 框架图">
+              <img width="1575" height="1418" src="assets/papers/flygcl.png" alt="Changing environments, fruit fly memory circuits and the hierarchical architecture of FlyGCL" data-alt-zh="变化的环境、果蝇记忆回路与 FlyGCL 的层级模块架构">
+              <span class="magnify requires-js"><svg class="icon" aria-hidden="true"><use href="#zoom-icon"/></svg></span>
+            </a>
+            <div class="paper-info">
+              <div class="venue"><strong><span class="en">Preprint · 2026</span><span class="zh">预印本 · 2026</span></strong><span class="separator"></span><span>FlyGCL</span></div>
+              <h3 id="flygcl-title" lang="en"><a href="https://arxiv.org/abs/2609.25146" target="_blank" rel="noopener noreferrer">Brain-Inspired Hierarchical Modularity for General Continual Learning</a></h3>
+              <p class="authors" lang="en"><span class="person">Hongwei&nbsp;Yan<sup>*</sup></span>, <span class="person">Kanglei&nbsp;Zhou<sup>*</sup></span>, <span class="person"><strong>Qi&nbsp;Cheng</strong></span>, <span class="person">Weiyi&nbsp;Dong</span>, <span class="person">Chunyan&nbsp;Lan</span>, <span class="person">Guanglong&nbsp;Sun</span>, <span class="person">Jun&nbsp;Zhou</span>, <span class="person">Qian&nbsp;Li</span>, <span class="person">Yi&nbsp;Zhong</span>, <span class="person">Liyuan&nbsp;Wang</span></p>
+              <p class="teaser en">Inspired by how fruit flies form memories, FlyGCL combines experts that learn at different speeds.</p>
+              <p class="teaser zh">FlyGCL 从果蝇的学习与记忆机制中获得启发，让学习速度不同的专家共同作出预测。</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2609.25146" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+                <a href="https://github.com/THU-NeuroML/FlyGCL" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+                <button class="requires-js" type="button" aria-expanded="false" aria-controls="flygcl-cite"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+                <button class="requires-js" type="button" aria-expanded="false" aria-controls="flygcl-summary"><span class="en">Details</span><span class="zh">研究详情</span><svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="panel summary" id="flygcl-summary" hidden>
+            <p class="en">As an environment changes, some experiences conflict while others reinforce one another. FlyGCL routes inputs to specialized modules and combines their predictions across timescales. I reproduced vision–language baselines, implemented continual learning baselines, and built LIBERO-PRO-GCL to evaluate how vision–language–action models adapt to successive manipulation tasks.</p>
+            <p class="zh">环境不断变化，有些经验会相互干扰，有些则可以相互补充。FlyGCL 先将输入分给专门的模块，再整合不同时间尺度上的预测。我复现了视觉语言模型的对照方法，实现了多种持续学习基线，并搭建 LIBERO-PRO-GCL，评估视觉语言动作模型如何连续适应不同的机器人操作任务。</p>
+          </div>
+          <div class="panel citation" id="flygcl-cite" hidden>
+            <div class="citation-bar"><b>BibTeX</b><button type="button" class="copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span class="copy-text" aria-live="polite"></span></button></div>
+            <pre tabindex="0"><code>@misc{yan2026brain,
+  author    = {Yan, Hongwei and Zhou, Kanglei and Cheng, Qi and Dong, Weiyi and Lan, Chunyan and Sun, Guanglong and Zhou, Jun and Li, Qian and Zhong, Yi and Wang, Liyuan},
+  title     = {Brain-Inspired Hierarchical Modularity for General Continual Learning},
+  eprint    = {2609.25146},
+  archivePrefix = {arXiv},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2609.25146}
+}</code></pre>
+          </div>
+        </article>
+
+        <article id="mepo" aria-labelledby="mepo-title">
+          <div class="paper-line">
+            <a class="thumbnail" href="https://arxiv.org/pdf/2609.05075#page=5" target="_blank" rel="noopener noreferrer"
+               data-figure="MePo++" data-num="4" data-en="Enlarge MePo++ framework" data-zh="放大 MePo++ 框架图">
+              <img width="3386" height="1215" src="assets/papers/mepo-plus-plus.png" alt="Two stages of MePo++, MetaPrep before deployment and StreamAlign during online learning" data-alt-zh="MePo++ 的两个阶段，部署前的 MetaPrep 和在线学习中的 StreamAlign">
+              <span class="magnify requires-js"><svg class="icon" aria-hidden="true"><use href="#zoom-icon"/></svg></span>
+            </a>
+            <div class="paper-info">
+              <div class="venue"><strong><span class="en">Preprint · 2026</span><span class="zh">预印本 · 2026</span></strong><span class="separator"></span><span>MePo++</span></div>
+              <h3 id="mepo-title" lang="en"><a href="https://arxiv.org/abs/2609.05075" target="_blank" rel="noopener noreferrer">MePo++: Unifying Representation Refinement and Reconciliation for General Continual Learning</a></h3>
+              <p class="authors" lang="en"><span class="person">Guanglong&nbsp;Sun<sup>*</sup></span>, <span class="person">Kanglei&nbsp;Zhou<sup>*</sup></span>, <span class="person">Liyuan&nbsp;Wang</span>, <span class="person"><strong>Qi&nbsp;Cheng</strong></span>, <span class="person">Hongwei&nbsp;Yan</span>, <span class="person">Shuang&nbsp;Cui</span>, <span class="person">Hang&nbsp;Su</span>, <span class="person">Jun&nbsp;Zhu</span>, <span class="person">Yi&nbsp;Zhong</span></p>
+              <p class="teaser en">MePo++ prepares a pretrained model for continual learning before deployment and helps it preserve useful relationships between concepts as it adapts.</p>
+              <p class="teaser zh">MePo++ 在部署前让预训练模型练习持续学习，在部署后帮助模型学习新概念，同时保留已有概念之间的重要联系。</p>
+              <div class="paper-links">
+                <a href="https://arxiv.org/pdf/2609.05075" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+                <a href="https://github.com/SunGL001/MePo_Plus" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+                <button class="requires-js" type="button" aria-expanded="false" aria-controls="mepo-cite"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+                <button class="requires-js" type="button" aria-expanded="false" aria-controls="mepo-summary"><span class="en">Details</span><span class="zh">研究详情</span><svg class="icon down" aria-hidden="true"><use href="#chevron"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="panel summary" id="mepo-summary" hidden>
+            <p class="en">A model trained on a fixed dataset may struggle when new examples arrive in a changing order. Before deployment, MetaPrep uses unlabeled examples to simulate sequences of learning tasks. During deployment, StreamAlign uses the relationships among pretrained features as a reference so that updates do not erase useful distinctions.</p>
+            <p class="zh">模型在固定数据集上训练后，未必能适应分布不断变化的数据流。部署前，MetaPrep 用无标注样本模拟连续到来的任务，让模型练习如何更新。部署后，StreamAlign 以预训练特征之间的关系为参照，减少更新对原有辨别能力的影响。</p>
+          </div>
+          <div class="panel citation" id="mepo-cite" hidden>
+            <div class="citation-bar"><b>BibTeX</b><button type="button" class="copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span class="copy-text" aria-live="polite"></span></button></div>
+            <pre tabindex="0"><code>@misc{sun2026mepoplusplus,
+  author    = {Sun, Guanglong and Zhou, Kanglei and Wang, Liyuan and Cheng, Qi and Yan, Hongwei and Cui, Shuang and Su, Hang and Zhu, Jun and Zhong, Yi},
+  title     = {{MePo++}: Unifying Representation Refinement and Reconciliation for General Continual Learning},
+  eprint    = {2609.05075},
+  archivePrefix = {arXiv},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2609.05075}
+}</code></pre>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <div class="background-column">
+      <!-- EDIT EDUCATION · 学术背景 -->
+      <section id="education" class="section" aria-labelledby="education-heading">
+        <h2 id="education-heading"><span id="background"><span class="en">Education</span><span class="zh">学术背景</span></span></h2>
+        <div class="entries">
+          <div class="entry">
+            <div>
+              <h3><span class="en">Shanghai Jiao Tong University</span><span class="zh">上海交通大学</span></h3>
+              <div class="entry-note"><span class="en">Expected graduation · July 2027</span><span class="zh">预计 2027 年 7 月毕业</span></div>
+            </div>
+            <div>
+              <p class="role"><span class="en">B.Eng. in Sustainable Energy</span><span class="zh">可持续能源专业 · 工学学士在读</span></p>
+              <p class="en">I study at the Global Institute of Future Technology. I was also selected for the AI+X minor in artificial intelligence offered jointly by five universities in East China.</p>
+              <p class="zh">我就读于溥渊未来技术学院，并入选华东五校 AI+X 人工智能辅修项目。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDIT EXPERIENCE · 科研经历。每个 .entry 代表一段经历 -->
+      <section id="experience" class="section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading"><span class="en">Research experience</span><span class="zh">科研经历</span></h2>
+        <div class="entries">
+          <div class="entry">
+            <div>
+              <h3><span class="en">Tsinghua University</span><span class="zh">清华大学</span></h3>
+              <div class="entry-note"><span class="en">Nov 2025 – Aug 2026</span><span class="zh">2025 年 11 月至 2026 年 8 月</span></div>
+            </div>
+            <div>
+              <p class="role"><span class="en">Research Assistant · Department of Psychological and Cognitive Sciences</span><span class="zh">心理与认知科学系 · 科研助理实习</span></p>
+              <p class="en">I studied how vision–language and vision–language–action models learn as new data arrive. For <a href="#flygcl">FlyGCL</a>, I reproduced baseline methods and built LIBERO-PRO-GCL to evaluate how robots adapt to a sequence of manipulation tasks.</p>
+              <p class="zh">我研究视觉语言模型和视觉语言动作模型如何持续适应新数据。在 <a href="#flygcl">FlyGCL</a> 项目中，我复现了对照方法，并搭建 LIBERO-PRO-GCL，评估机器人在连续学习不同操作任务时的适应能力。</p>
+            </div>
+          </div>
+          <div class="entry">
+            <div>
+              <h3><span class="en">Shanghai Jiao Tong University</span><span class="zh">上海交通大学</span></h3>
+              <div class="entry-note"><span class="en">Oct 2024 – Mar 2026</span><span class="zh">2024 年 10 月至 2026 年 3 月</span></div>
+            </div>
+            <div>
+              <p class="role"><span class="en">Undergraduate Research Assistant · GIFT Future Scholars Program</span><span class="zh">溥渊未来学者计划 · 本科科研助理</span></p>
+              <p class="en">I developed computer vision pipelines for segmenting microscopy images and reconstructing 3D structures. I also built generative models to translate between CT and scanning electron microscopy images.</p>
+              <p class="zh">我搭建了显微图像分割与三维重建流程，并开发生成模型，用于 CT 图像与扫描电子显微镜图像之间的转换。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDIT HONORS · 荣誉与奖项。分别维护竞赛和奖学金列表，每项对应一个 li -->
+      <section id="honors" class="section" aria-labelledby="honors-heading">
+        <h2 id="honors-heading"><span class="en">Honors &amp; awards</span><span class="zh">荣誉与奖项</span></h2>
+        <div class="award-groups">
+          <div class="entry">
+            <h3><span class="en">Competitions</span><span class="zh">竞赛获奖</span></h3>
+            <ul class="award-list">
+              <li>
+                <span class="award-date">2025</span>
+                <div><strong><span class="en">National First Prize and Shanghai First Prize</span><span class="zh">全国一等奖、上海市一等奖</span></strong><span class="contest"><span class="en">China Undergraduate Mathematical Contest in Modeling</span><span class="zh">高教社杯全国大学生数学建模竞赛</span></span></div>
+              </li>
+            </ul>
+          </div>
+          <div class="entry">
+            <h3><span class="en">Scholarships</span><span class="zh">奖学金</span></h3>
+            <ul class="award-list">
+              <li>
+                <span class="award-date">2024–2025</span>
+                <div><span class="en">Puyuan Science and Innovation Scholarship</span><span class="zh">溥渊科创奖学金</span></div>
+              </li>
+              <li>
+                <span class="award-date">2023–2025</span>
+                <div><span class="en">Shanghai Jiao Tong University Student Scholarship</span><span class="zh">上海交通大学学生奖学金</span></div>
+              </li>
+              <li>
+                <span class="award-date">2023–2024</span>
+                <div><span class="en">Puyuan Excellence Scholarship</span><span class="zh">溥渊卓越奖学金</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="viewer" aria-labelledby="figure-title">
+    <div class="viewer-head">
+      <h2 id="figure-title"></h2>
+      <a id="figure-source" target="_blank" rel="noopener noreferrer"><span class="en">View in paper</span><span class="zh">在原文中查看</span></a>
+      <button type="button" id="figure-close" autofocus data-en="Close figure" data-zh="关闭大图"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="figure-stage" tabindex="0"><img id="zoom-image" alt=""></div>
+    <div class="viewer-foot">
+      <button id="fit" type="button" aria-pressed="true"><span class="en">Fit</span><span class="zh">适应窗口</span></button>
+      <button id="zoom" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#zoom-icon"/></svg><span class="en">Enlarge</span><span class="zh">放大细看</span></button>
+    </div>
+  </dialog>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Qi Cheng</span>
+    <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span></a>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
