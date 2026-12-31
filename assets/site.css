@@ -60,11 +60,10 @@ html[lang=zh] .latin { font-size:.55em; letter-spacing:-.035em; color:var(--mute
 .profile-links .icon { width:1.14em; height:1.14em }
 
 h2 { font-size:clamp(32px,3vw,40px); letter-spacing:-.04em; margin-bottom:19px }
-#research-heading { font-size:clamp(36px,3.65vw,48px); margin-top:-.14em; letter-spacing:-.045em }
-html[lang=zh] h2,html[lang=zh] #research-heading { letter-spacing:.015em }
-html[lang=zh] #research-heading { font-size:clamp(32px,3vw,40px) }
+#research-heading { margin-top:-.14em }
+html[lang=zh] h2 { letter-spacing:.015em }
+.intro { display:grid; gap:12px }
 .intro p { font-size:clamp(16px,1.26vw,17.5px); line-height:1.68; text-wrap:pretty }
-.intro p + p { margin-top:12px }
 html[lang=zh] .intro p { line-height:1.87 }
 .intro a,.entry a { color:var(--link); text-decoration:underline; text-underline-offset:.21em; text-decoration-color:color-mix(in srgb,var(--link) 38%,transparent); text-decoration-thickness:1px }
 .intro a:hover,.entry a:hover { text-decoration-color:currentColor; color:var(--accent) }
@@ -194,7 +193,20 @@ footer .icon { width:1em }
 .entry-note,.award-date { color:var(--muted); font-size:13.5px; line-height:1.55; font-variant-numeric:tabular-nums }
 .entry-note { margin:3px 0 9px }
 .entry .role { color:var(--link); font-weight:500; line-height:1.5; margin-bottom:7px }
-#experience .entry p + p { margin-top:.65em }
+.programs { display:grid; grid-template-columns:max-content 1fr; gap:7px .4em; container:programs / inline-size }
+.programs .role { margin:0; grid-column:1 / -1; display:grid; grid-template-columns:subgrid }
+.programs .role > span { display:contents }
+.qualification { white-space:nowrap }
+/* Keep the two fields aligned, including when each record needs two lines. */
+@container programs (max-width:19.4em) {
+  .programs .en .qualification { grid-column:1 / -1 }
+}
+@container programs (max-width:14.5em) {
+  .programs .zh .qualification { grid-column:1 / -1 }
+}
+#experience .role { text-wrap:balance }
+#experience .role .zh { word-break:keep-all }
+#experience .entry :is(div.en,div.zh) > p + p { margin-top:.65em }
 .award-list { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:13px }
 .award-list li { display:grid; gap:2px; line-height:1.5 }
 .award-list strong { font-weight:500; color:var(--ink) }
@@ -234,13 +246,12 @@ body:has(#viewer[open]) { overflow:hidden }
   .plate { width:min(100%,370px) }
   .paper-line { grid-template-columns:1fr; gap:19px }
   .thumbnail { max-width:345px; margin-inline:auto }
-  #research-heading { font-size:34px }
+  .research-column h2 { font-size:30px }
   .panel { padding:16px; font-size:15px }
   pre { font-size:12.5px }
   .paper-info h3 { font-size:22px }
   .authors { font-size:15.5px }
   .spark-label .step { display:inline }
-  .title-row h2 { font-size:30px }
 }
 @media (max-width:950px) {
   .wrap { width:92% }
@@ -279,11 +290,11 @@ body:has(#viewer[open]) { overflow:hidden }
   .affiliation { max-width:32ch; margin:auto; font-size:15px }
   .profile-links { justify-content:center; font-size:15px; gap:24px; margin-top:8px }
   .research-column { border:0; border-top:1px solid var(--line); padding:28px 0 0; margin-top:21px }
-  #research-heading { font-size:32px; margin-bottom:14px }
+  .research-column h2,.background-column h2 { font-size:28px; letter-spacing:-.034em }
+  #research-heading { margin-bottom:14px }
   .intro p { font-size:16px; line-height:1.66 }
-  html[lang=zh] #research-heading { font-size:28px }
   .background-column { font-size:16px }
-  .background-column h2 { font-size:28px; margin-bottom:18px }
+  .background-column h2 { margin-bottom:18px }
   .entry h3 { font-size:17px }
   .contest { font-size:15px }
   .viewer-head,.viewer-foot { padding:9px 10px; gap:10px }
