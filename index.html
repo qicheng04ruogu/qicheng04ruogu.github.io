@@ -264,8 +264,8 @@
             </div>
           </div>
           <div class="panel summary" id="flygcl-summary" hidden>
-            <p class="en">As an environment changes, some experiences conflict while others reinforce one another. FlyGCL routes inputs to specialized modules and combines their predictions across timescales. I reproduced vision–language baselines, implemented continual learning baselines, and built LIBERO-PRO-GCL to evaluate how vision–language–action models adapt to successive manipulation tasks.</p>
-            <p class="zh">环境不断变化，有些经验会相互干扰，有些则可以相互补充。FlyGCL 先将输入分给专门的模块，再整合不同时间尺度上的预测。我复现了视觉语言模型的对照方法，实现了多种持续学习基线，并搭建 LIBERO-PRO-GCL，评估视觉语言动作模型如何连续适应不同的机器人操作任务。</p>
+            <p class="en">New experiences can reinforce earlier memories or interfere with them. FlyGCL routes inputs to specialized modules that learn at different speeds and combines their predictions. The study examines how this approach works in both image recognition and sequences of robotic manipulation tasks.</p>
+            <p class="zh">新经验有时会巩固已有记忆，有时也会干扰它。FlyGCL 将输入分配给学习速度不同的专门模块，再综合各模块的预测。论文在图像识别和一系列机器人操作任务中考察了这种方法的效果。</p>
           </div>
           <div class="panel citation" id="flygcl-cite" hidden>
             <div class="citation-bar"><b>BibTeX</b><button type="button" class="copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span class="copy-text" aria-live="polite"></span></button></div>
@@ -328,12 +328,12 @@
           <div class="entry">
             <div>
               <h3><span class="en">Shanghai Jiao Tong University</span><span class="zh">上海交通大学</span></h3>
+              <p><span class="en">Global Institute of Future Technology</span><span class="zh">溥渊未来技术学院</span></p>
               <div class="entry-note"><span class="en">Expected graduation · July 2027</span><span class="zh">预计 2027 年 7 月毕业</span></div>
             </div>
             <div>
               <p class="role"><span class="en">B.Eng. in Sustainable Energy</span><span class="zh">可持续能源专业 · 工学学士在读</span></p>
-              <p class="en">I study at the Global Institute of Future Technology. I was also selected for the AI+X minor in artificial intelligence offered jointly by five universities in East China.</p>
-              <p class="zh">我就读于溥渊未来技术学院，并入选华东五校 AI+X 人工智能辅修项目。</p>
+              <p><span class="en">Minor in Artificial Intelligence (in progress)</span><span class="zh">人工智能辅修专业（在读）</span></p>
             </div>
           </div>
         </div>
@@ -350,8 +350,16 @@
             </div>
             <div>
               <p class="role"><span class="en">Research Assistant · Department of Psychological and Cognitive Sciences</span><span class="zh">心理与认知科学系 · 科研助理实习</span></p>
-              <p class="en">I studied how vision–language and vision–language–action models learn as new data arrive. For <a href="#flygcl">FlyGCL</a>, I reproduced baseline methods and built LIBERO-PRO-GCL to evaluate how robots adapt to a sequence of manipulation tasks.</p>
-              <p class="zh">我研究视觉语言模型和视觉语言动作模型如何持续适应新数据。在 <a href="#flygcl">FlyGCL</a> 项目中，我复现了对照方法，并搭建 LIBERO-PRO-GCL，评估机器人在连续学习不同操作任务时的适应能力。</p>
+              <div class="en">
+                <p>My research focused on general continual learning. I studied how vision–language and vision–language–action models acquire new concepts and skills without forgetting earlier ones.</p>
+                <p><a href="#mosaic">MOSAIC-CLIP</a> assigns easily confused classes to different experts and selects an expert for each image. I led the design of the method, built the framework, and co-wrote the paper.</p>
+                <p><a href="#flygcl">FlyGCL</a> draws on fruit fly memory to combine fast and slow learning. <a href="#mepo">MePo++</a> helps models retain relationships between concepts as they adapt to new data.</p>
+              </div>
+              <div class="zh">
+                <p>我主要研究通用持续学习，关注视觉语言模型和视觉语言动作模型如何在学习新概念、掌握新技能的同时保留已有知识。</p>
+                <p><a href="#mosaic">MOSAIC-CLIP</a> 将容易混淆的类别分配给不同专家，再为每张图像选择合适的专家。我主要负责方法设计和框架搭建，并共同撰写了论文。</p>
+                <p><a href="#flygcl">FlyGCL</a> 借鉴果蝇的记忆机制，将快速学习与慢速学习结合起来。<a href="#mepo">MePo++</a> 则帮助模型在适应新数据时，保留预训练阶段学到的概念间关系。</p>
+              </div>
             </div>
           </div>
           <div class="entry">
@@ -415,7 +423,7 @@
     </div>
   </dialog>
   <footer class="wrap">
-    <span>© <span id="year">2026</span> Qi Cheng</span>
+    <span>© <span id="year"></span> Qi Cheng</span>
     <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span></a>
   </footer>
   <script src="assets/site.js"></script>
